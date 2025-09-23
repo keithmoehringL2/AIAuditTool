@@ -1,0 +1,276 @@
+Ai-Automation Audit
+The Ai-Automation Audit tool is a self-service online tool that allows marketing and sales teams to identify, score, and prioritize which tasks should be automated using AI and integration tools. The tool walks users through a structured evaluation framework, calculates scores, visualizes priorities, and generates a sharable/downloadable report.
+1. Core User Flow
+The user flow of this tool will include four sections or pages. 
+1. Task Entry Page
+This is where users will enter a list of sales and marketing tasks. 
+Users enter a list of recurring sales/marketing tasks (one per row).
+Each task requires a task name and label indicating that it’s a marketing, sales, operations, customer service or other task. 
+Once tasks are listed, user proceeds to the next step.
+
+
+2. Impact Rating Page
+The Impact Rating is a value indicating what the payoff will be if it can be automated. 
+For each task, user rates six Impact factors (1–5 scale with rubric guidance for each factor).
+Time (hrs/month): Amount of time invested in doing the work each month.
+1 = <1 hr per month
+2 = 1-5 hrs per month
+3 = 6-15 hrs per month
+4 = 16-30 hrs per month
+5 = >30 hrs per month
+Revenue Influence: Effect on pipeline and close rates
+1 = None
+3 = Assists lead quality/nurture
+5 = Direct sale closure
+Output Value: How can the output be leveraged
+1 = Single use
+3 = Helpful guidance/asset
+5 = Varied, multi-channel repurposing
+Complexity (Steps + Tech): How complicated is the task to complete
+1 = 1-2 steps / 1 techs
+3 = 4-6 steps / 2-3 techs
+5 = 10+ steps / 4+ techs
+Skill Suitability: How repetitive and teachable is the task
+1 = Senior-level talent judgement required
+3 = Mix of entry level prep and senior evaluation
+5 = Repetitive and rule-based steps
+Ball-Drop Risk: How often is the task, or parts of the task, overlooked or skipped
+1 = Rarely, every step is critical
+3 = Steps skipped when busy
+5 = Almost never done 
+Factors are weighted based on their value — Default weights (sum 100): 
+Time: 30 
+Revenue: 20 
+Output: 15
+Complexity: 15 
+Skill: 10 
+Ball Drops: 10
+Impact Score = weighted, normalized to 0–100.
+
+3. Readiness Rating Page
+The Readiness Rating page determines how quickly automation can be built to take over or complete 85% of the task. 
+For each task, user rates three Readiness factors (1–5 scale with rubric guidance).
+SOP Maturity: Is a statement of process drafted and how well defined is it? 
+1 = No approach or process defined
+3 = Approach/framework exists but not formally documented
+5 = Full SOP documented and used regularly
+Context Assets: Context assets provide ai-powered automation the data, information, reference materials and other guidance to deliver the highest quality outputs. For example, asset libraries, knowledge bases, tone and style guide, example content, templates. 
+1 = None exist for this task
+3 = Some
+5 = Robust, indexable library
+Accessibility: Is the technology in place to pull relevant information and data into the automation and are assets available via a shared drive (e.g., Google Drive) to reference by an integration tool. 
+1 = None
+2 = Shared drive / technology exist but rarely used
+3 = Shared drive / technology are used but inconsistently
+4 = Shared drive / technology are used and up to date but some indexing may be required
+5 = Everything is accessible and logically indexed
+Human-in-the-Loop: Is someone available and trained to effectively manage this process with a clear understanding of what a quality output looks like? 
+1 = No one
+3 = Yes but they have limited bandwidth
+5 = Someone is trained and available to manage an automation’s outputs
+
+
+Factors are weighted based on their value—Default weights (sum 100): 
+SOP: 40
+Context: 25
+Accessibility: 25
+HITL: 10
+Readiness Score = weighted, normalized to 0–100.
+
+3. Ai-Automation Priority Quadrant
+The final screen is the ai-automation priority quadrant, where each of the tasks is plotted on a quadrant based on its impact and readiness ratings. The goal here is to help users visualize what tasks to automation
+Impact Score (x-axis) (0–100) (weighted calculation).
+Readiness Score (y-axis) (0–100) (weighted calculation).
+Quadrants
+Automate Now: Impact Score >=50 & Readiness Score >= 50
+Start Prepping: Impact Score >= 50 & Readiness Score < 50
+Quick Wins: Impact Score < 50 & Readiness Score >=50
+Revisit Later: Impact Score < 50 & Readiness Score < 50
+Presentation of factors and rating
+Quadrant Plot: Show dots on a quadrant based on their scores. Each dot should be labeled with a number and when hovering or clicked, the dot shows the name of the task. 
+Task Priority List: Show a sortable table with all tasks and the impact and readiness scores in their own columns. The table should be sorted by cumulative score
+
+
+Export / Save Options
+Next to the quadrant should be the option to save and export the information: 
+Account Creation / Login: Optional — save tasks, scores, and results to a personal dashboard.
+Download PDF Report: Export full results including quadrant chart, task table, and recommendations. PDF is only emailed so they have to provide an email to get the export. 
+
+
+
+3. Core Features
+Rubric Integration: Each factor (1–5) comes with standardized definitions to guide user scoring.
+Weighting System: Default weights provided (Time 30%, Revenue 20%, etc.), stored in system config. 
+Scoring Engine: Auto-calculates normalized Impact & Readiness scores (0–100).
+Quadrant Visualization: Interactive scatterplot plotting tasks by Impact vs. Readiness. Hover reveals details.
+Recommendations Engine: Applies thresholds to classify tasks (Automate Now, Start Prepping, etc.).
+Export: PDF generator with branding, quadrant visualization, and summary. Requires email to access.
+Authentication (Phase 1.5): Allow users to create accounts, save data, and return later.
+Responsive UI: Must work smoothly on desktop, tablet and mobile.
+HubSpot Integration: Contact information and other data points including: 
+Email
+First Name
+Last Name
+Tasks entered (count) integer
+Top Task 1 Name
+Top Task 1 Rating
+Top Task 2 Name
+Top Task 2 Rating
+Top Task 3 Name
+Top Task 3 Rating
+
+
+
+4. Technical Requirements
+Frontend: React (with Tailwind or Material UI for components).
+Visualization: Recharts or Chart.js for quadrant.
+Backend: Node.js / Python API with simple database (Firebase).
+Auth: Lightweight authentication (Google login or email/password).
+Export: PDF generation (server-side library such as Puppeteer or client-side jsPDF).
+Hosting: Vercel/Netlify (frontend), Supabase/Firebase (backend & DB).
+
+
+
+5. Data Model (MVP)
+Task Object
+TaskID
+TaskName
+UserID
+ImpactRatings {Time, Revenue, Output, Complexity, Skill, BallDrops}
+ReadinessRatings {SOP, Context, HumanInLoop}
+Scores {ImpactScore, ReadinessScore, PriorityIndex, Recommendation}
+Description
+
+
+User Object (Phase 1.5)
+UserID
+Email
+AuthMethod
+
+6. Success Metrics
+Adoption: Number of tasks entered and scored per session.
+Engagement: Number of PDF exports and quadrant views.
+Retention (post-login): Percentage of users saving and returning to edit their audit.
+Output Quality: % of users who complete all four steps (task entry → quadrant view).
+
+7. Roadmap / Phases
+Phase 1 (MVP):
+Task entry → Impact → Readiness → Quadrant view → PDF export.
+User accounts and data persistence.
+
+
+Phase 2:
+Benchmarking: Compare user scores to “industry average.”
+Team collaboration (multiple logins on same account).
+
+
+
+8. Design Considerations
+Simple, guided wizard → user should never feel overwhelmed.
+Gamified progress bar (steps 1–4).
+Consistency → rubric definitions should always be one click away.
+Quadrant clarity → color zones (e.g., green = Automate Now, yellow = Start Preppting, blue = Quick Win, grey = Revisit Later).
+Wireframe Flow
+
+Global Navigation
+Top Nav (always visible):
+Logo / Tool Name
+Navigation links: Tasks | Impact | Readiness | Priorities
+CTA buttons: Login / Sign Up, Export PDF
+Progress Indicator: Step 1 → Step 4 (breadcrumb style or progress bar).
+
+
+Page 1: Task Entry
+Purpose: Collect a list of tasks.
+Layout:
+Header: “Step 1: Enter Your Sales & Marketing Tasks”
+Instructions: One-liner: “List the tasks your team does regularly (or should be doing). Each task will be scored for automation potential.”
+Task Table (editable grid):
+Columns: Task Name | Description
+A new field should appear as soon as the user starts editing in the last task field.
+Tasks should be saved automatically
+Controls:
+Button: Next: Rate Impact (disabled until at least 1 task is entered)
+
+
+Page 2: Impact Rating
+Purpose: Users rate each task on the 6 Impact factors.
+Layout:
+Header: “Step 2: Rate Impact Factors”
+Instructions: “For each task, score the following factors on a 1–5 scale. Use the rating scale for guidance.”
+Accordion / Card per Task:
+Task Name shown on top.
+Below: Factor list with sliders (1–5) or dropdown selectors.
+Time (hrs/month)
+Revenue Influence
+Output Value
+Complexity (Steps + Tech)
+Skill Suitability
+Ball-Drops Risk
+Tooltip / “?” icon beside each factor → opens rubric guidance.
+Navigation:
+Back (to Task Entry)
+Next (to Readiness Ratings)
+
+
+Page 3: Readiness Rating
+Purpose: Users rate each task on the 3 Readiness factors.
+Layout:
+Header: “Step 3: Rate Readiness Factors”
+Instructions: “Now score how ready each task is for automation.”
+Accordion / Card per Task:
+Factors (1–5 rating):
+SOP Maturity
+Context Assets
+Accessibility
+Human-in-the-Loop
+Tooltip / “?” icon beside each factor → opens rubric guidance.
+
+
+Navigation:
+Back (to Impact Ratings)
+Next (to Results Dashboard)
+
+
+Page 4: Results Dashboard (Quadrant)
+Purpose: Show final scores, recommendations, and quadrant visualization.
+Layout:
+Header: Ai-Powered Automation Opportunities
+Top Section:
+Download PDF button
+Save & Login (if not logged in)
+Quadrant Chart (centerpiece):
+X-axis = Impact Score
+Y-axis = Readiness Score
+Each task = dot (hover tooltip: task name, scores)
+Quadrant colored zones:
+Top-right (green): Automate Now
+Top-left (blue): Quick Wins
+Bottom-right (yellow): Start Prepping
+Bottom-left (grey): Revisit Later
+Table View (below chart):
+Columns: Task Name | Impact Score | Readiness Score | Priority Index
+Sortable & filterable.
+Navigation:
+Back (to Readiness Ratings)
+Go to Task List
+
+
+
+Optional: Account & Persistence
+Modal/Separate Page:
+“Want to save your results? Create a free account.”
+Email + Password or Google Login.
+Saved tasks accessible in a personal dashboard.
+
+
+
+Visual Hierarchy Notes
+Colors: Use consistent color-coding across rating scales and quadrant (green/yellow/blue/grey).
+Brand Colors: Use 
+Primary: #003a50
+Secondary: #008e97
+Accent: #fc4c02
+Controls: Sliders or radio buttons for ratings keep it fast & consistent.
+UX Flow: Linear progression (wizard style), but with top nav allowing jump to any step after entry.
+
